@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+models/*.joblib
+.gradio/
+
+# Large datasets and generated training data.
+data/processed.csv
+data/processed_slam.csv
+data/trec06c/
+data/slam_dataset/
+
+# Local generated samples.
+data/processed_trec06c_sample.csv
