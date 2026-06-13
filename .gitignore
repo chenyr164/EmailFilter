@@ -9,8 +9,8 @@ models/*.joblib
 # Large datasets and generated training data.
 data/processed.csv
 data/processed_slam.csv
-data/trec06c/
-data/slam_dataset/
+data/trec06c/trec06c
+data/slam_dataset/*.utf8
 
 # Local generated samples.
 data/processed_trec06c_sample.csv
