@@ -67,6 +67,12 @@ data/campus_ham.csv
 
 不存在的文件会自动跳过。
 
+## 下载数据集
+
+- 数据集的压缩包在datasetzip目录下。
+- 将`trec06c.zip`解压到`data/trec06c`目录下，解压后路径为`data/trec06c/trec06c`。
+- 将`垃圾邮件检测数据集.zip`解压到`data/slam_dataset`目录下。
+
 ## 处理 TREC06C 数据集
 
 如果 TREC06C 位于：
