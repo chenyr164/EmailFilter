@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 import joblib
@@ -87,3 +88,38 @@ def predict_email(text: str, spam_threshold: float = DEFAULT_SPAM_THRESHOLD) -> 
         "effective_features": effective_features,
         "trusted_domains": trusted_domains,
     }
+
+
+def explain_prediction(text: str) -> dict:
+    """Return per-token contributions to spam log-odds for visual explanation."""
+    result: dict = {"tokens": [], "total_log_odds": 0.0}
+
+    if not text.strip():
+        return result
+
+    model, vectorizer = load_artifacts()
+    stopwords = load_stopwords()
+    processed = tokenize_text(text, stopwords)
+    tokens = processed.split()
+
+    if not tokens:
+        return result
+
+    features = vectorizer.transform([processed])
+    vocab = vectorizer.vocabulary_
+
+    log_prob_ham = model.feature_log_prob_[0]
+    log_prob_spam = model.feature_log_prob_[1]
+
+    token_contribs: list[tuple[str, float]] = []
+    for token in tokens:
+        idx = vocab.get(token)
+        if idx is not None:
+            tfidf_w = float(features[0, idx])
+            contrib = tfidf_w * (log_prob_spam[idx] - log_prob_ham[idx])
+        else:
+            contrib = 0.0
+        token_contribs.append((token, float(contrib)))
+
+    total = sum(c for _, c in token_contribs)
+    return {"tokens": token_contribs, "total_log_odds": float(total)}
