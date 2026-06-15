@@ -17,6 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "processed.csv"
 SLAM_DATA_PATH = BASE_DIR / "data" / "processed_slam.csv"
 CAMPUS_HAM_PATH = BASE_DIR / "data" / "campus_ham.csv"
+SCAM_SPAM_PATH = BASE_DIR / "data" / "scam_spam.csv"
 MODELS_DIR = BASE_DIR / "models"
 NB_MODEL_PATH = MODELS_DIR / "nb_model.joblib"
 LR_MODEL_PATH = MODELS_DIR / "lr_model.joblib"
@@ -38,7 +39,7 @@ def load_csv_rows(path: Path) -> list[tuple[str, int]]:
 
 
 def load_dataset(paths: list[Path] | None = None) -> tuple[list[str], list[int]]:
-    paths = paths or [DATA_PATH, SLAM_DATA_PATH, CAMPUS_HAM_PATH]
+    paths = paths or [DATA_PATH, SLAM_DATA_PATH, CAMPUS_HAM_PATH, SCAM_SPAM_PATH]
     texts: list[str] = []
     labels: list[int] = []
     seen: set[tuple[str, int]] = set()

@@ -5,6 +5,7 @@ import joblib
 
 from baseline import keyword_score
 from preprocess import extract_domains, load_stopwords, tokenize_text
+from security_rules import high_risk_score
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -51,6 +52,8 @@ def predict_email(text: str, spam_threshold: float = DEFAULT_SPAM_THRESHOLD) -> 
             "keywords": [],
             "effective_features": 0,
             "trusted_domains": [],
+            "high_risk_rules": [],
+            "rule_score": 0.0,
         }
 
     model, vectorizer = load_artifacts()
@@ -64,6 +67,9 @@ def predict_email(text: str, spam_threshold: float = DEFAULT_SPAM_THRESHOLD) -> 
     spam_probability = raw_spam_probability
     if trusted_domains:
         spam_probability = max(0.0, spam_probability - 0.25)
+    rule_score, rule_hits = high_risk_score(text)
+    if rule_score:
+        spam_probability = min(1.0, spam_probability + rule_score)
 
     if len(text.strip()) < MIN_TEXT_LENGTH or effective_features < MIN_EFFECTIVE_FEATURES:
         label = "证据不足，建议人工确认"
@@ -87,6 +93,8 @@ def predict_email(text: str, spam_threshold: float = DEFAULT_SPAM_THRESHOLD) -> 
         "keywords": hits[:10],
         "effective_features": effective_features,
         "trusted_domains": trusted_domains,
+        "high_risk_rules": rule_hits,
+        "rule_score": rule_score,
     }
 
 
